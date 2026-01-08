@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SignalsHQ | AI-Powered Tax Intelligence</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --p1:#7c3aed;
+  --p2:#ec4899;
+  --p3:#22d3ee;
+  --glass:rgba(255,255,255,.16);
+}
+
+*{margin:0;padding:0;box-sizing:border-box;font-family:Inter,sans-serif}
+
+body{
+  background:#f5f7ff;
+  color:#0f172a;
+  overflow-x:hidden;
+  perspective:1400px;
+}
+
+/* ---------- BACKGROUND ---------- */
+.bg{
+  position:fixed;
+  inset:0;
+  z-index:-4;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(124,58,237,.25), transparent 40%),
+    radial-gradient(circle at 80% 10%, rgba(236,72,153,.25), transparent 40%),
+    radial-gradient(circle at 50% 90%, rgba(34,211,238,.25), transparent 40%),
+    linear-gradient(180deg,#eef2ff,#f8fafc);
+}
+
+.pattern{
+  position:fixed;
+  inset:0;
+  z-index:-3;
+  background-image:
+    repeating-linear-gradient(
+      45deg,
+      rgba(0,0,0,.025) 0px,
+      rgba(0,0,0,.025) 1px,
+      transparent 1px,
+      transparent 14px
+    );
+}
+
+/* ---------- FLOATING MONEY ---------- */
+.money{
+  position:fixed;
+  top:0;
+  left:0;
+  font-size:1.6rem;
+  opacity:.18;
+  pointer-events:none;
+  z-index:-1;
+  will-change:transform;
+}
+
+/* ---------- NAV ---------- */
+nav{
+  position:fixed;
+  top:0;
+  width:100%;
+  z-index:20;
+  backdrop-filter:blur(14px);
+  background:rgba(255,255,255,.65);
+  padding:1rem 2rem;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+nav h1{font-weight:700}
+nav ul{display:flex;gap:1.5rem;list-style:none;font-size:.9rem}
+nav button{
+  padding:.6rem 1.4rem;
+  border-radius:999px;
+  border:none;
+  background:linear-gradient(135deg,var(--p1),var(--p2));
+  color:white;
+  font-weight:600;
+}
+
+/* ---------- HERO ---------- */
+.hero{
+  min-height:100vh;
+  padding:7rem 1.5rem 3rem;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+.hero h2{
+  font-size:clamp(3rem,5vw,4.4rem);
+  font-weight:700;
+}
+.hero p{
+  max-width:720px;
+  margin:1.2rem auto;
+  color:#475569;
+  font-size:1.15rem;
+}
+
+/* ---------- STATS ---------- */
+.stats{
+  max-width:900px;
+  margin:3rem auto 0;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+  gap:2rem;
+}
+.stat{
+  background:rgba(255,255,255,.5);
+  backdrop-filter:blur(10px);
+  border-radius:14px;
+  padding:1.8rem;
+}
+.stat h3{font-size:2rem;color:var(--p1)}
+.stat p{color:#64748b;font-size:.9rem}
+
+/* ---------- SECTIONS ---------- */
+.section{padding:6rem 1.5rem}
+.section h2{text-align:center;font-size:2.6rem}
+.section p.sub{text-align:center;color:#64748b;margin:1rem 0 3rem}
+
+/* ---------- GLASS CARDS ---------- */
+.cards{
+  max-width:1200px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+  gap:3rem;
+}
+
+.glass{
+  background:var(--glass);
+  backdrop-filter:blur(32px) saturate(180%);
+  border-radius:16px;
+  padding:3rem;
+  min-height:420px;
+  border:1px solid rgba(255,255,255,.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.35),
+    0 60px 160px rgba(0,0,0,.22);
+  transform-style:preserve-3d;
+  transition:transform .25s ease;
+  position:relative;
+}
+
+.glass::after{
+  content:"";
+  position:absolute;
+  inset:-2px;
+  border-radius:16px;
+  background:linear-gradient(135deg,var(--p1),var(--p2),var(--p3));
+  opacity:.22;
+  filter:blur(36px);
+  z-index:-1;
+}
+
+.glass span{
+  color:var(--p1);
+  font-weight:700;
+  font-size:.8rem;
+  letter-spacing:.08em;
+}
+
+.glass h3{margin:.8rem 0 1rem;font-size:1.5rem}
+.glass p{color:#334155;line-height:1.7;margin-bottom:1.4rem}
+
+.features{
+  display:grid;
+  gap:.6rem;
+  font-size:.9rem;
+  color:#475569;
+}
+.features div::before{
+  content:"✓";
+  color:var(--p1);
+  font-weight:700;
+  margin-right:.6rem;
+}
+
+/* ---------- VIDEO ---------- */
+.video-section{
+  padding:5rem 1.5rem 2rem;
+  display:flex;
+  justify-content:center;
+}
+.video-wrap{
+  max-width:1100px;
+  width:100%;
+  border-radius:22px;
+  overflow:hidden;
+  box-shadow:0 60px 160px rgba(0,0,0,.25);
+}
+video{width:100%;display:block}
+
+/* ---------- TRUSTED SECTION ---------- */
+.trusted{
+  background:linear-gradient(180deg,#020617,#0b1024,#020617);
+  padding:6rem 1.5rem;
+  color:white;
+}
+
+.trusted-glass{
+  max-width:1000px;
+  margin:0 auto;
+  padding:3.5rem 3rem;
+  background:var(--glass);
+  backdrop-filter:blur(32px) saturate(180%);
+  border-radius:22px;
+  border:1px solid rgba(255,255,255,.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,.35),
+    0 60px 160px rgba(0,0,0,.35);
+  text-align:center;
+}
+
+.trusted h2{
+  font-size:2.4rem;
+  margin-bottom:2.5rem;
+}
+
+/* Quotes */
+.test-grid{
+  max-width:900px;
+  margin:0 auto 3rem;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:2rem;
+}
+.quote{
+  color:#cbd5f5;
+  font-size:1rem;
+  line-height:1.6;
+}
+
+/* Pills */
+.trust-logos{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:1.2rem;
+}
+.trust-pill{
+  padding:.9rem 1.6rem;
+  border-radius:999px;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.12);
+  backdrop-filter:blur(8px);
+  font-size:.85rem;
+  color:#e5e7eb;
+}
+
+/* ---------- FOOTER ---------- */
+footer{
+  background:#020617;
+  color:#94a3b8;
+  text-align:center;
+  padding:2rem;
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+<div class="pattern"></div>
+
+<nav>
+  <h1>SignalsHQ</h1>
+  <ul>
+    <li>Features</li><li>Pricing</li><li>Security</li><li>Resources</li>
+  </ul>
+  <button>Start Free Trial</button>
+</nav>
+
+<section class="hero">
+  <div>
+    <h2>Powering Tax Experts.<br>Fueling Firm Growth.</h2>
+    <p>AI-powered tax intelligence that cuts research time, automates prep, and unlocks advisory revenue.</p>
+
+    <div class="stats">
+      <div class="stat"><h3>70%</h3><p>Faster Research</p></div>
+      <div class="stat"><h3>3×</h3><p>Advisory Revenue</p></div>
+      <div class="stat"><h3>99.9%</h3><p>Accuracy</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <h2>Everything You Wish Tax Software Could Do</h2>
+  <p class="sub">Designed for modern tax professionals</p>
+
+  <div class="cards">
+    <div class="glass">
+      <span>TAX RESEARCH</span>
+      <h3>Instant, citable answers</h3>
+      <p>Ask complex tax questions and get precise answers backed by authoritative sources.</p>
+      <div class="features">
+        <div>IRS code & regulations</div>
+        <div>Case law & rulings</div>
+        <div>One-click citations</div>
+      </div>
+    </div>
+
+    <div class="glass">
+      <span>AI WORKSPACE</span>
+      <h3>All client data unified</h3>
+      <p>Everything your firm needs — organized, searchable, and always up to date.</p>
+      <div class="features">
+        <div>Client profiles</div>
+        <div>Smart document parsing</div>
+        <div>Secure cloud storage</div>
+      </div>
+    </div>
+
+    <div class="glass">
+      <span>ADVISORY</span>
+      <h3>Turn insights into revenue</h3>
+      <p>Automatically uncover tax strategies and planning opportunities.</p>
+      <div class="features">
+        <div>Missed deduction alerts</div>
+        <div>Scenario simulations</div>
+        <div>Advisory-ready reports</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="video-section">
+  <div class="video-wrap">
+    <video src="uu.mp4" autoplay loop muted playsinline></video>
+  </div>
+</section>
+
+<section class="trusted">
+  <div class="trusted-glass">
+    <h2>Trusted by Growing Firms</h2>
+
+    <div class="test-grid">
+      <div class="quote">“What took days now takes minutes.”</div>
+      <div class="quote">“Our advisory revenue increased without adding staff.”</div>
+    </div>
+
+    <div class="trust-logos">
+      <div class="trust-pill">Top 100 CPA Firms</div>
+      <div class="trust-pill">Enterprise-Grade Security</div>
+      <div class="trust-pill">SOC 2 Ready</div>
+      <div class="trust-pill">Used in 12+ Countries</div>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 SignalsHQ · AI-Powered Tax Intelligence</footer>
+
+<script>
+/* ---------- GLASS TILT ---------- */
+document.querySelectorAll(".glass").forEach(card=>{
+  card.addEventListener("mousemove",e=>{
+    const r=card.getBoundingClientRect();
+    const x=(e.clientX-r.left)/r.width-.5;
+    const y=(e.clientY-r.top)/r.height-.5;
+    card.style.transform=
+      `rotateX(${y*-32}deg) rotateY(${x*32}deg) translateZ(50px)`;
+  });
+  card.addEventListener("mouseleave",()=>{
+    card.style.transform="rotateX(0) rotateY(0) translateZ(0)";
+  });
+});
+
+/* ---------- FLOATING MONEY ---------- */
+const icons=["💰","💵","💸","🪙"];
+const monies=[];
+for(let i=0;i<40;i++){
+  const m=document.createElement("div");
+  m.className="money";
+  m.textContent=icons[Math.random()*icons.length|0];
+  m.x=Math.random()*innerWidth;
+  m.y=Math.random()*innerHeight;
+  m.v=.5+Math.random();
+  document.body.appendChild(m);
+  monies.push(m);
+}
+function animate(){
+  monies.forEach(m=>{
+    m.y-=m.v;
+    if(m.y<-60){m.y=innerHeight+60;m.x=Math.random()*innerWidth;}
+    m.style.transform=`translate(${m.x}px,${m.y}px)`;
+  });
+  requestAnimationFrame(animate);
+}
+animate();
+</script>
+
+</body>
+</html>
